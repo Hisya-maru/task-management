@@ -1,26 +1,62 @@
-import {useState, useEffect} from "react";
+import { useState } from "react";
 import LoginForm from "./components/LoginForm";
-
-function App() {
-    return (
-        <LoginForm />
-    );
-}
+import RegisterForm from "./components/RegisterForm";
+import Sidebar from "./components/Sidebar";
+import "./App.css";
 
 function App(){
-    const[tasks, setTasks] = useState([]); /*tasksは現在値、setTasksは値を更新する関数*/
-    const[newTask, setNewTask] = useState(""); /*newTaskは今入力されるタスク、setNewTaskは入力文字更新関数*/
+
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+    const [showRegister, setShowRegister] = useState(false);
+
+    const[tasks, setTasks] = useState([]); 
+
+    const[newTask, setNewTask] = useState(""); 
+
+    if (!isLoggedIn) {
+        if (showRegister) {
+            return (
+                <div>
+
+                    <RegisterForm />
+
+                    <p>
+                        すでにアカウントをお持ちの方
+                    </p>
+
+                    <button onClick={() => setShowRegister(false)}>
+                        ログインはこちら
+                    </button>
+                </div>
+            );
+        }
+        return (
+            <div>
+
+                <LoginForm />
+
+                <p>
+                    アカウントをお持ちでない方
+                </p>
+
+                <button onClick = {() => setShowRegister(true)}>
+                    新規登録はこちら
+                </button>
+            </div>
+        );
+    }
 
 /*タスク追加関数 */
 const addTasks = () =>{
-    if (newTask.trim() ==="") return;   /*空のタスクは追加しない */
+    if (newTask.trim() ==="") return;   
     const newTaskObject = {
         id: Date.now(),
         title: newTask,
         completed: false
     };
-    setTasks([...tasks, newTaskObject]); /*既存のタスクリストに追加 */
-    setNewTask(""); /*入力欄を空に */
+    setTasks([...tasks, newTaskObject]); 
+    setNewTask(""); 
 } ;
 
 /*タスク完了を切り替える関数 */
@@ -38,46 +74,66 @@ const deleteTask = (id) =>{
 };
 
 return(
-<div className="app-container">
-    <h1 className="app-title">To Do リスト</h1>
+    <div className="layout">
+        <Sidebar />
 
-    <div className="task-input-container">
-        <input
-        type = "text"
-        value = {newTask}
-        onChange = {(e) => setNewTask(e.target.value)}
-        placeholder = "タスクを入力"
-        className = "task-input"
-        />
+        <main className="main-content">
 
-        
-        <button onClick = {addTasks} className ="add-btn">追加</button>
-    </div>
+            <div className="app-container">
+                
+                <h1 className="app-title">
+                    To Do リスト
+                    </h1>
+                    
+                    <div className="task-input-container">
+                        <input
+                        type = "text"
+                        value = {newTask}
+                        onChange = {(e) => setNewTask(e.target.value)}
+                        placeholder = "タスクを入力"
+                        className = "task-input"
+                        />
+                        
+                        <button onClick = {addTasks} className ="add-btn">
+                            追加
+                            </button>
+                            
+                            </div>
+                            
+                            <ul className="task-list">
+                                
+                                {tasks.map((task) => (
+                                    
+                                    <li key={task.id} className="task-item">
+                                        <input
+                                        type="checkbox"
+                                        checked={task.completed
 
-    <ul className="task-list">
-        {tasks.map((task) => (
-            <li key={task.id} className="task-item">
-                <input
-                type="checkbox"
-                checked={task.completed}
-                onChange={() => toggleTaskCompleted(task.id)}
-                className="task-checkbox"
-                />
-                <span
-                className={`task-text ${task.completed ? "completed" : ""}`}
-                >
-                    {task.title}
-                </span>
-                <button
-                className="delete-button"
-                onClick={() => deleteTask(task.id)}
-                >
-                    削除
-                </button>
-            </li>
+                                        }onChange={() => toggleTaskCompleted(task.id)}
+                                        className="task-checkbox"
+                                        />
+                                        
+                                        <span
+                                        
+                                        className={`task-text ${task.completed ? "completed" : ""}`}
+                                        >
+                                            {task.title}
+                                            </span>
+                                            
+                                            <button className="delete-button" onClick={() => deleteTask(task.id)}>
+
+                                                削除
+                                                
+                                                </button>
+                                                
+                                                </li>
         ))}
     </ul>
 </div>
+        </main>
+    </div>
+
+
 );
 }
 export default App;

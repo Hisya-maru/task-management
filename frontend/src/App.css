@@ -1,3 +1,14 @@
+.layout {
+    display: flex;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px;
+    background-color: #f4f6f8;
+    min-height: 100vh;
+}
+
 .app-container {
     max-width: 600px;
     margin: 0 auto;
@@ -79,3 +90,4 @@
 .delete-button:hover{
     background-color: #e53935;
 }
+

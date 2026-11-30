@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./LoginForm.css";
+import ErrorMessage from "./ErrorMessage";
 
 export default function LoginForm() {
     const [email, setEmail] = useState("");
