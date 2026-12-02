@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import LoginForm from "./components/LoginForm";
 import RegisterForm from "./components/RegisterForm";
 import Sidebar from "./components/Sidebar";
 import "./App.css";
+import axios from "axios";
 
 function App(){
 
@@ -14,6 +15,33 @@ function App(){
 
     const[newTask, setNewTask] = useState(""); 
 
+    useEffect(() => {
+        const fetchTodos = async () => {
+            try{
+                const token = localStorage.getItem("token");
+
+                const response = await axios.get(
+                    "http://localhost:3000/api/todos",
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}` 
+                        }
+                    }
+                );
+                console.log(response.data);
+
+                setTasks(response.data);
+            } catch (error) {
+                console.error(error);
+
+            }
+        };
+        if (isLoggedIn) {
+            fetchTodos();
+        }
+
+    }, [isLoggedIn]);
+    
     if (!isLoggedIn) {
         if (showRegister) {
             return (
