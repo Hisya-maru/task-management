@@ -6,19 +6,45 @@ import axios from "axios";
 export default function LoginForm() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [error, setError] = useState("");
 
-    const handleLogin =async (e) => {
+    const handleLogin = async (e) => {
         e.preventDefault();
 
-        console.log({
-            email,
-            password
-        });
-        //後でAPI接続
+        try{
+            const response =await axios.post(
+                "http://localhost:3000/api/auth/login",
+                {
+                    email,
+                    password
+                }
+            );
+
+            console.log(response.data);
+
+            localStorage.setItem(
+                "token",
+                response.data.token
+            );
+
+            setError("");
+
+        }catch (error) {
+            console.error(error);
+
+            setError(
+                error.response?.data?.error ||
+                "ログインに失敗しました。"
+            );
+        }
+               
     };
     return (
         <div className="login-container">
+
             <h2>ログイン</h2>
+
+            <ErrorMessage message ={error} />
 
             <form onSubmit={handleLogin}>
                 <input
