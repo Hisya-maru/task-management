@@ -3,7 +3,7 @@ import "./LoginForm.css";
 import ErrorMessage from "./ErrorMessage";
 import axios from "axios";
 
-export default function LoginForm() {
+export default function LoginForm({ onLogin }) {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
@@ -19,6 +19,8 @@ export default function LoginForm() {
                     password
                 }
             );
+
+            onLogin();
 
             console.log(response.data);
 

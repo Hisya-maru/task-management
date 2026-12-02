@@ -34,7 +34,8 @@ function App(){
         return (
             <div>
 
-                <LoginForm />
+                <LoginForm onLogin = {() => setIsLoggedIn(true)} 
+                    />
 
                 <p>
                     アカウントをお持ちでない方

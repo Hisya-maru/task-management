@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./RegisterForm.css";
+import axios from "axios";
 
 export default function RegisterForm() {
     const [name, setName] = useState("");
@@ -9,12 +10,22 @@ export default function RegisterForm() {
     const handleRegister = async (e) => {
         e.preventDefault();
 
-        console.log ({
-            name,
-            email,
-            password
-        });
-        //後でAPI接続
+        try{
+
+            const response = await axios.post(
+                "http://localhost:3000/api/auth/register",
+                {
+                    name,
+                    email,
+                    password
+                }
+            );
+            console.log(response.data);
+        } catch (error) {
+
+            console.error(error);
+            
+        }
     };
     return(
         <div className="register-container">
