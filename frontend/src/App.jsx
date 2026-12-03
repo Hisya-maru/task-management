@@ -77,24 +77,79 @@ function App(){
     }
 
 /*タスク追加関数 */
-const addTasks = () =>{
-    if (newTask.trim() ==="") return;   
-    const newTaskObject = {
-        id: Date.now(),
-        title: newTask,
-        completed: false
-    };
-    setTasks([...tasks, newTaskObject]); 
-    setNewTask(""); 
+const addTasks = async () => {
+    if (newTask.trim() ==="") return;  
+    
+    try {
+        const token = localStorage.getItem("token");
+
+        await axios.post(
+            "http://localhost:3000/api/todos",
+            {
+                title: newTask
+            },
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        const response = await axios.get(
+            "http://localhost:3000/api/todos",
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        setTasks(response.data);
+
+        setNewTask("");
+
+    } catch (error) {
+        console.error(error);
+    }
+    
 } ;
 
 /*タスク完了を切り替える関数 */
-const toggleTaskCompleted = (id) =>{
-    setTasks(
-        tasks.map((task) =>
-        task.id === id ? {...task, completed: !task.completed} : task
-    )
-    );
+const toggleTaskCompleted = async (id) =>{
+    try {
+        const token = localStorage.getItem("token");
+
+        const currentTask = tasks.find(
+            (task) => task.id === id
+        );
+
+        await axios.put(
+            `http://localhost:3000/api/todos/${id}`,
+            {
+                title: currentTask.title,
+                completed: !currentTask.completed
+            },
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        const response = await axios.get(
+            "http://localhost:3000/api/todos",
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        setTasks(response.data);
+    } catch (error) {
+        console.error(error);
+    }
+    
 };
 
 /*タスクを削除する関数 */
