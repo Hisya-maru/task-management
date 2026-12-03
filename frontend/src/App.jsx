@@ -153,8 +153,34 @@ const toggleTaskCompleted = async (id) =>{
 };
 
 /*タスクを削除する関数 */
-const deleteTask = (id) =>{
-    setTasks(tasks.filter((task) =>task.id !==id));
+const deleteTask = async (id) => {
+    try {
+        const token = localStorage.getItem("token");
+
+        await axios.delete(
+            `http://localhost:3000/api/todos/${id}`,
+
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        const response = await axios.get(
+            "http://localhost:3000/api/todos",
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        setTasks(response.data);
+        
+    } catch (error) {
+        console.error(error);
+    }
 };
 
 return(
